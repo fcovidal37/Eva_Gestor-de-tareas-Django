@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lista de Tareas</title>
+</head>
+<body>
+    <h1>Lista de Tareas</h1>
+    
+    <a href="{% url 'tareas:crear' %}">Crear Nueva Tarea</a>
+    
+    <ul>
+        {% for tarea in tareas %}
+            <li>
+                <strong>{{ tarea.titulo }}</strong> 
+                - Prioridad: {{ tarea.prioridad }}
+                - Vigente: {{ tarea.vigente|yesno:"Sí,No" }}
+                <br>
+                <a href="{% url 'tareas:detalle' tarea.pk %}">Ver</a> |
+                <a href="{% url 'tareas:editar' tarea.pk %}">Editar</a> |
+                <a href="{% url 'tareas:eliminar' tarea.pk %}">Eliminar</a>
+            </li>
+        {% empty %}
+            <li>No hay tareas registradas.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
